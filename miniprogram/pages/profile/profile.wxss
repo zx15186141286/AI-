@@ -1,0 +1,636 @@
+/* pages/profile/profile.wxss - 动物城档案馆 */
+page {
+  background:
+    linear-gradient(180deg, #d9f2ff 0%, #f4fbef 55%, #fff7df 100%);
+}
+
+.profile-page {
+  min-height: 100vh;
+  padding-bottom: 54rpx;
+}
+
+.profile-hero {
+  position: relative;
+  min-height: 316rpx;
+  overflow: hidden;
+  padding: calc(env(safe-area-inset-top) + 40rpx) 34rpx 38rpx;
+  border-radius: 0 0 46rpx 46rpx;
+  background:
+    radial-gradient(circle at 84% 18%, rgba(255, 255, 255, 0.92) 0 54rpx, transparent 56rpx),
+    linear-gradient(180deg, #64b8ee 0%, #bdefff 62%, #8ed56f 100%);
+  box-shadow: 0 18rpx 42rpx rgba(63, 119, 58, 0.15);
+}
+
+.archive-tower {
+  position: absolute;
+  bottom: 34rpx;
+  opacity: 0.58;
+}
+
+.tower-left {
+  left: 22rpx;
+  width: 98rpx;
+  height: 156rpx;
+  border-radius: 46rpx 46rpx 0 0;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 18rpx, rgba(255, 255, 255, 0.4) 19rpx 28rpx),
+    linear-gradient(180deg, #ffd262, #f57a3d);
+}
+
+.tower-right {
+  right: 24rpx;
+  width: 124rpx;
+  height: 186rpx;
+  border-radius: 26rpx 26rpx 0 0;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 34rpx, rgba(255, 255, 255, 0.36) 35rpx 48rpx),
+    linear-gradient(145deg, #ffd262, #9edaff);
+}
+
+.profile-copy {
+  position: relative;
+  z-index: 3;
+  max-width: 430rpx;
+}
+
+.profile-kicker {
+  display: inline-flex;
+  padding: 8rpx 18rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 250, 240, 0.78);
+  color: #2879ad;
+  font-size: 22rpx;
+  font-weight: 900;
+}
+
+/* 登录按钮（未登录状态） */
+.login-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  margin-top: 22rpx;
+  padding: 0 32rpx;
+  min-height: 88rpx;
+  border: 4rpx solid rgba(255, 250, 240, 0.92);
+  border-radius: 999rpx;
+  background: linear-gradient(145deg, #ffffff 0%, #fff7e0 100%);
+  color: #5a371f;
+  font-size: 28rpx;
+  font-weight: 900;
+  box-shadow: 0 12rpx 28rpx rgba(120, 70, 38, 0.18);
+}
+
+.login-btn::after {
+  border: none;
+}
+
+.login-btn:active {
+  transform: scale(0.98);
+}
+
+.login-icon {
+  font-size: 32rpx;
+}
+
+/* 用户信息区（已登录状态） */
+.user-info-box {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  margin-top: 22rpx;
+}
+
+.user-avatar {
+  width: 88rpx;
+  height: 88rpx;
+  border: 5rpx solid rgba(255, 250, 240, 0.92);
+  border-radius: 50%;
+  background: #fffaf0;
+  box-shadow: 0 8rpx 18rpx rgba(120, 70, 38, 0.18);
+}
+
+/* 资料设置区 */
+.setup-flow {
+  margin-top: 22rpx;
+}
+
+.setup-title {
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 26rpx;
+  font-weight: 900;
+  margin-bottom: 18rpx;
+}
+
+.setup-row {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  margin-bottom: 20rpx;
+}
+
+/* 微信头像选择按钮 */
+.avatar-picker {
+  width: 120rpx;
+  height: 120rpx;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 250, 240, 0.92);
+  background: rgba(255, 255, 255, 0.85);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 8rpx 18rpx rgba(120, 70, 38, 0.15);
+}
+
+.avatar-picker::after {
+  border: none;
+}
+
+.avatar-preview {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+}
+
+.avatar-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+}
+
+.avatar-plus {
+  font-size: 44rpx;
+  color: #55a8df;
+  font-weight: 1000;
+  line-height: 1;
+}
+
+.avatar-label {
+  font-size: 20rpx;
+  color: #55a8df;
+  font-weight: 900;
+}
+
+/* 微信昵称输入框 */
+.nickname-input {
+  flex: 1;
+  height: 120rpx;
+  padding: 0 24rpx;
+  border: 3rpx solid rgba(255, 250, 240, 0.92);
+  border-radius: 22rpx;
+  background: rgba(255, 255, 255, 0.85);
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: 900;
+  box-shadow: 0 8rpx 18rpx rgba(120, 70, 38, 0.15);
+}
+
+.nickname-input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* 保存资料按钮 */
+.save-btn {
+  margin-top: 8rpx;
+  padding: 0 32rpx;
+  min-height: 80rpx;
+  border: none;
+  border-radius: 999rpx;
+  background: linear-gradient(145deg, #55a8df, #2879ad);
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: 1000;
+  box-shadow: 0 10rpx 22rpx rgba(40, 121, 173, 0.3);
+}
+
+.save-btn::after {
+  border: none;
+}
+
+.save-btn:active {
+  transform: scale(0.98);
+}
+
+.user-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.user-name {
+  display: block;
+  margin-top: 0;
+  color: #fff;
+  font-size: 38rpx;
+  font-weight: 1000;
+  line-height: 1.2;
+  text-shadow: 0 4rpx 8rpx rgba(56, 88, 80, 0.18);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-desc {
+  display: block;
+  margin-top: 8rpx;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 23rpx;
+  font-weight: 800;
+}
+
+.elephant-keeper {
+  position: absolute;
+  right: 72rpx;
+  bottom: 18rpx;
+  z-index: 4;
+  width: 160rpx;
+  height: 170rpx;
+}
+
+.elephant-keeper view {
+  position: absolute;
+}
+
+.elephant-ear {
+  top: 40rpx;
+  width: 62rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: #8ea7b8;
+  box-shadow: inset 0 -10rpx 0 rgba(80, 92, 104, 0.18);
+}
+
+.ear-l {
+  left: 0;
+}
+
+.ear-r {
+  right: 0;
+}
+
+.elephant-head {
+  left: 34rpx;
+  top: 26rpx;
+  width: 92rpx;
+  height: 92rpx;
+  border-radius: 46% 46% 44% 44%;
+  background: #a8becc;
+  box-shadow: inset 0 -12rpx 0 rgba(255, 255, 255, 0.24);
+}
+
+.elephant-eye {
+  top: 62rpx;
+  width: 9rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #2f2b34;
+}
+
+.eye-l {
+  left: 64rpx;
+}
+
+.eye-r {
+  left: 94rpx;
+}
+
+.elephant-trunk {
+  left: 70rpx;
+  top: 84rpx;
+  width: 24rpx;
+  height: 64rpx;
+  border-radius: 999rpx;
+  background: #9bb2c1;
+  transform: rotate(7deg);
+}
+
+.elephant-suit {
+  left: 42rpx;
+  bottom: 0;
+  width: 78rpx;
+  height: 58rpx;
+  border-radius: 24rpx 24rpx 8rpx 8rpx;
+  background:
+    linear-gradient(90deg, transparent 45%, #ffd262 46% 54%, transparent 55%),
+    #2b6c9f;
+}
+
+.stats-row {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  margin: -30rpx 32rpx 26rpx;
+  padding: 30rpx 0;
+  border: 3rpx solid rgba(242, 216, 157, 0.82);
+  border-radius: 30rpx;
+  background: rgba(255, 250, 240, 0.96);
+  box-shadow: var(--shadow-mid);
+}
+
+.stat-item {
+  flex: 1;
+  text-align: center;
+}
+
+.stat-num {
+  display: block;
+  color: #f57a3d;
+  font-size: 44rpx;
+  font-weight: 1000;
+  line-height: 1;
+}
+
+.stat-label {
+  display: block;
+  margin-top: 8rpx;
+  color: var(--city-muted);
+  font-size: 22rpx;
+  font-weight: 800;
+}
+
+.stat-divider {
+  width: 3rpx;
+  height: 56rpx;
+  border-radius: 999rpx;
+  background: #ecd19b;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 10rpx 36rpx 16rpx;
+}
+
+.section-title-left {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.section-title text {
+  color: #5a371f;
+  font-size: 31rpx;
+  font-weight: 1000;
+}
+
+.section-dot {
+  width: 34rpx;
+  height: 34rpx;
+  border: 5rpx solid #fffaf0;
+  border-radius: 50%;
+  background: #78bf5b;
+}
+
+.clear-btn {
+  padding: 7rpx 18rpx;
+  border-radius: 999rpx;
+  background: #ffe7da;
+  color: #d85e2c !important;
+  font-size: 23rpx !important;
+  font-weight: 900 !important;
+}
+
+.history-list {
+  padding: 0 32rpx;
+}
+
+.history-item {
+  margin-bottom: 16rpx;
+  padding: 24rpx;
+  border: 3rpx solid rgba(242, 216, 157, 0.82);
+  border-radius: 28rpx;
+  background: rgba(255, 250, 240, 0.96);
+  box-shadow: var(--shadow-soft);
+}
+
+.history-item:active,
+.menu-item:active {
+  transform: scale(0.98);
+}
+
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-bottom: 14rpx;
+}
+
+.history-badge {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 10rpx;
+}
+
+.history-icon {
+  font-size: 31rpx;
+}
+
+.history-badge-text {
+  max-width: 260rpx;
+  overflow: hidden;
+  padding: 5rpx 16rpx;
+  border-radius: 999rpx;
+  background: #e6f6ff;
+  color: #2879ad;
+  font-size: 22rpx;
+  font-weight: 900;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history-time {
+  flex-shrink: 0;
+  color: var(--city-muted);
+  font-size: 21rpx;
+  font-weight: 700;
+}
+
+.history-text {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #4d3522;
+  font-size: 26rpx;
+  font-weight: 650;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 72rpx 32rpx 54rpx;
+}
+
+.empty-box {
+  position: relative;
+  width: 118rpx;
+  height: 106rpx;
+  border: 6rpx solid #f57a3d;
+  border-radius: 22rpx;
+  background: #fffaf0;
+  box-shadow: var(--shadow-soft);
+}
+
+.empty-clip {
+  position: absolute;
+  left: 38rpx;
+  top: -16rpx;
+  width: 42rpx;
+  height: 28rpx;
+  border: 6rpx solid #55a8df;
+  border-bottom: none;
+  border-radius: 18rpx 18rpx 0 0;
+  background: #fffaf0;
+}
+
+.empty-line {
+  position: absolute;
+  left: 24rpx;
+  right: 24rpx;
+  height: 8rpx;
+  border-radius: 999rpx;
+  background: #c6ad88;
+}
+
+.empty-line.line-a {
+  top: 42rpx;
+}
+
+.empty-line.line-b {
+  top: 64rpx;
+  right: 40rpx;
+}
+
+.empty-text {
+  margin-top: 22rpx;
+  color: #5a371f;
+  font-size: 30rpx;
+  font-weight: 1000;
+}
+
+.empty-desc {
+  margin-top: 8rpx;
+  color: var(--city-muted);
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.menu-section {
+  padding: 14rpx 32rpx 0;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  min-height: 96rpx;
+  margin-bottom: 16rpx;
+  padding: 0 24rpx;
+  border: 3rpx solid rgba(242, 216, 157, 0.82);
+  border-radius: 28rpx;
+  background: rgba(255, 250, 240, 0.96);
+  box-shadow: var(--shadow-soft);
+}
+
+.menu-icon {
+  position: relative;
+  width: 48rpx;
+  height: 48rpx;
+  flex-shrink: 0;
+  border-radius: 16rpx;
+}
+
+.info-icon {
+  background: #55a8df;
+}
+
+.info-icon::before {
+  content: "";
+  position: absolute;
+  left: 20rpx;
+  top: 13rpx;
+  width: 8rpx;
+  height: 23rpx;
+  border-radius: 999rpx;
+  background: #fff;
+}
+
+.info-icon::after {
+  content: "";
+  position: absolute;
+  left: 19rpx;
+  top: 7rpx;
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.feedback-icon {
+  background: #78bf5b;
+}
+
+.feedback-icon::before {
+  content: "";
+  position: absolute;
+  left: 10rpx;
+  top: 12rpx;
+  width: 28rpx;
+  height: 20rpx;
+  border: 5rpx solid #fff;
+  border-radius: 10rpx;
+}
+
+.feedback-icon::after {
+  content: "";
+  position: absolute;
+  left: 20rpx;
+  bottom: 8rpx;
+  width: 14rpx;
+  height: 14rpx;
+  background: #fff;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.menu-text {
+  flex: 1;
+  color: #5a371f;
+  font-size: 28rpx;
+  font-weight: 900;
+}
+
+.menu-arrow {
+  width: 18rpx;
+  height: 18rpx;
+  border-top: 5rpx solid #b88b54;
+  border-right: 5rpx solid #b88b54;
+  border-radius: 3rpx;
+  transform: rotate(45deg);
+}
+
+/* 退出登录按钮 */
+.logout-btn {
+  padding: 12rpx 24rpx;
+  border: 3rpx solid rgba(245, 122, 61, 0.5);
+  border-radius: 999rpx;
+  background: rgba(255, 250, 240, 0.85);
+  color: #f57a3d;
+  font-size: 22rpx;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.logout-btn:active {
+  transform: scale(0.95);
+}

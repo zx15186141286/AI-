@@ -1,0 +1,12 @@
+<!-- pages/ocr/ocr.wxml - 动物城识别岗备用页 -->
+<view class="ocr-page">
+  <view class="ocr-card">
+    <view class="scanner-gate">
+      <view class="gate-top"></view>
+      <view class="gate-light"></view>
+      <view class="scan-line"></view>
+    </view>
+    <text class="ocr-title">文字识别中...</text>
+    <text class="ocr-desc">文档正在通过识别岗</text>
+  </view>
+</view>

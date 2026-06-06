@@ -1,0 +1,182 @@
+<!-- pages/index/index.wxml - 动物城文档署首页 -->
+<view class="zoo-page">
+  <view class="city-hero">
+    <view class="cloud cloud-left"></view>
+    <view class="cloud cloud-right"></view>
+    <view class="tower tower-a"></view>
+    <view class="tower tower-b"></view>
+    <view class="tower tower-c"></view>
+    <view class="city-road"></view>
+
+    <view class="hero-card">
+      <view class="hero-copy">
+        <view class="hero-kicker">
+          <view class="paw-mark">
+            <view class="paw-pad"></view>
+            <view class="paw-toe toe-a"></view>
+            <view class="paw-toe toe-b"></view>
+            <view class="paw-toe toe-c"></view>
+          </view>
+          <text>动物城文档署</text>
+        </view>
+        <text class="hero-title">AI 文档助手</text>
+        <text class="hero-desc">拍照识字 · 智能处理 · 结果归档</text>
+      </view>
+
+      <view class="officer-stage">
+        <view class="desk-sign">
+          <text>DOC</text>
+        </view>
+        <view class="rabbit-agent">
+          <view class="rabbit-ear ear-left"></view>
+          <view class="rabbit-ear ear-right"></view>
+          <view class="rabbit-face"></view>
+          <view class="rabbit-eye eye-left"></view>
+          <view class="rabbit-eye eye-right"></view>
+          <view class="rabbit-nose"></view>
+          <view class="rabbit-uniform"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="patrol-nav">
+    <view class="patrol-item active" bindtap="handleNavHome">
+      <view class="patrol-icon home-icon">
+        <text class="home-icon-emoji">🏠</text>
+      </view>
+      <text>巡逻台</text>
+    </view>
+    <view class="patrol-item" bindtap="handleNavFav">
+      <view class="patrol-icon fox-icon">
+        <view class="guide-fox-ear guide-ear-left"></view>
+        <view class="guide-fox-ear guide-ear-right"></view>
+        <view class="guide-fox-head"></view>
+        <view class="guide-fox-brow brow-left"></view>
+        <view class="guide-fox-brow brow-right"></view>
+        <view class="guide-fox-eye guide-eye-left"></view>
+        <view class="guide-fox-eye guide-eye-right"></view>
+        <view class="guide-fox-muzzle"></view>
+        <view class="guide-fox-nose"></view>
+        <view class="guide-fox-shirt"></view>
+        <view class="guide-fox-tie"></view>
+      </view>
+      <text>收藏夹</text>
+    </view>
+    <view class="patrol-item" bindtap="handleNavSearch">
+      <view class="patrol-icon search-icon"></view>
+      <text>检索站</text>
+    </view>
+  </view>
+
+  <scroll-view class="main-body" scroll-y>
+    <view class="section-heading">
+      <view class="heading-pin"></view>
+      <text>文档入口</text>
+    </view>
+
+    <view class="entry-grid">
+      <view class="entry-card camera-entry" bindtap="handleCamera">
+        <view class="entry-art camera-art">
+          <view class="camera-body"></view>
+          <view class="camera-lens"></view>
+          <view class="camera-flash"></view>
+        </view>
+        <view class="entry-copy">
+          <text class="entry-title">拍照识别</text>
+          <text class="entry-desc">现场采集纸质文档</text>
+        </view>
+      </view>
+
+      <view class="entry-card album-entry" bindtap="handleAlbum">
+        <view class="entry-art photo-art">
+          <view class="photo-frame"></view>
+          <view class="photo-sun"></view>
+          <view class="photo-hill hill-a"></view>
+          <view class="photo-hill hill-b"></view>
+        </view>
+        <view class="entry-copy">
+          <text class="entry-title">相册选择</text>
+          <text class="entry-desc">导入已有图片资料</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="paste-station" bindtap="handlePaste">
+      <view class="paste-icon">
+        <view class="clip-top"></view>
+        <view class="clip-line line-a"></view>
+        <view class="clip-line line-b"></view>
+        <view class="clip-line line-c"></view>
+      </view>
+      <view class="paste-copy">
+        <text class="paste-title">粘贴文本</text>
+        <text class="paste-desc">直接输入或粘贴需要处理的内容</text>
+      </view>
+      <view class="station-arrow"></view>
+    </view>
+
+    <view class="section-heading service-heading">
+      <view class="heading-pin orange"></view>
+      <text>AI 服务分区</text>
+    </view>
+
+    <view class="service-grid">
+      <view
+        class="ai-tile ai-{{item.key}}"
+        wx:for="{{functions}}"
+        wx:key="key"
+        bindtap="handleFuncTap"
+        data-action="{{item.key}}"
+      >
+        <view class="tile-skyline">
+          <view class="tile-building small"></view>
+          <view class="tile-building mid"></view>
+          <view class="tile-building tall"></view>
+        </view>
+        <view class="service-badge">
+          <text class="ai-icon">{{item.icon}}</text>
+        </view>
+        <text class="ai-name">{{item.label}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{recentList.length > 0}}">
+      <view class="section-heading history-heading">
+        <view class="heading-pin green"></view>
+        <text>最近巡检</text>
+      </view>
+
+      <view class="history-list">
+        <view
+          class="hist-row"
+          wx:for="{{recentList}}"
+          wx:key="_id"
+          bindtap="handleRecentTap"
+          data-item="{{item}}"
+        >
+          <view class="hist-badge">
+            <text>{{item.icon || '📄'}}</text>
+          </view>
+          <view class="hist-content">
+            <view class="hist-topline">
+              <text class="hist-tag">{{item.actionLabel}}</text>
+              <text class="hist-time">{{item.timeStr}}</text>
+            </view>
+            <text class="hist-preview">{{item.inputPreview}}</text>
+          </view>
+          <view class="hist-arrow"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="bottom-safe"></view>
+  </scroll-view>
+</view>
+
+<view class="modal-mask" wx:if="{{loading}}">
+  <view class="modal-box">
+    <view class="modal-badge"></view>
+    <text class="modal-text">{{loadingText}}</text>
+  </view>
+</view>

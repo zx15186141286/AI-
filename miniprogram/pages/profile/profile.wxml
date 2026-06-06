@@ -1,0 +1,131 @@
+<!-- pages/profile/profile.wxml - 动物城档案馆 -->
+<view class="profile-page">
+  <view class="profile-hero">
+    <view class="archive-tower tower-left"></view>
+    <view class="archive-tower tower-right"></view>
+    <view class="elephant-keeper">
+      <view class="elephant-ear ear-l"></view>
+      <view class="elephant-ear ear-r"></view>
+      <view class="elephant-head"></view>
+      <view class="elephant-eye eye-l"></view>
+      <view class="elephant-eye eye-r"></view>
+      <view class="elephant-trunk"></view>
+      <view class="elephant-suit"></view>
+    </view>
+    <view class="profile-copy">
+      <text class="profile-kicker">动物城档案馆</text>
+
+      <!-- 未登录状态：先点击「一键登录」获取 openid -->
+      <view wx:if="{{!hasLogin}}" class="login-flow">
+        <button class="login-btn" bindtap="handleLogin">
+          <text class="login-icon">🔑</text>
+          <text>一键登录</text>
+        </button>
+      </view>
+
+      <!-- 已登录但未设置头像昵称 -->
+      <view wx:elif="{{!userInfo.avatarUrl || userInfo.nickName === 'AI文档助手用户'}}" class="setup-flow">
+        <view class="setup-title">完善你的资料</view>
+        <view class="setup-row">
+          <!-- 微信头像选择组件 -->
+          <button class="avatar-picker" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+            <image
+              class="avatar-preview"
+              wx:if="{{userInfo.avatarUrl}}"
+              src="{{userInfo.avatarUrl}}"
+              mode="aspectFill"
+            ></image>
+            <view class="avatar-placeholder" wx:else>
+              <text class="avatar-plus">+</text>
+              <text class="avatar-label">选头像</text>
+            </view>
+          </button>
+          <!-- 微信昵称输入组件 -->
+          <input
+            class="nickname-input"
+            type="nickname"
+            placeholder="请输入你的昵称"
+            value="{{userInfo.nickName === 'AI文档助手用户' ? '' : userInfo.nickName}}"
+            bindinput="onNicknameInput"
+            bindblur="onNicknameInput"
+          />
+        </view>
+        <button class="save-btn" bindtap="onSaveProfile">保存资料</button>
+      </view>
+
+      <!-- 已登录且资料完整 -->
+      <view wx:else class="user-info-box">
+        <image class="user-avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+        <view class="user-text">
+          <text class="user-name">{{userInfo.nickName}}</text>
+          <text class="user-desc">ID: {{userInfo.openid.slice(-8)}}</text>
+        </view>
+        <view class="logout-btn" bindtap="handleLogout">退出</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="stats-row">
+    <view class="stat-item">
+      <text class="stat-num">{{totalCount}}</text>
+      <text class="stat-label">累计处理</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-num">{{todayCount}}</text>
+      <text class="stat-label">今日处理</text>
+    </view>
+  </view>
+
+  <view class="section-title">
+    <view class="section-title-left">
+      <view class="section-dot"></view>
+      <text>历史记录</text>
+    </view>
+    <text class="clear-btn" bindtap="handleClearAll" wx:if="{{historyList.length > 0}}">清空</text>
+  </view>
+
+  <view class="history-list" wx:if="{{historyList.length > 0}}">
+    <view
+      class="history-item"
+      wx:for="{{historyList}}"
+      wx:key="_id"
+      bindtap="handleHistoryTap"
+      data-item="{{item}}"
+      bindlongpress="handleDeleteItem"
+      data-id="{{item._id}}"
+    >
+      <view class="history-header">
+        <view class="history-badge">
+          <text class="history-icon">{{item.actionIcon}}</text>
+          <text class="history-badge-text">{{item.actionLabel}}</text>
+        </view>
+        <text class="history-time">{{item.timeStr}}</text>
+      </view>
+      <text class="history-text">{{item.inputPreview}}</text>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{!loading && historyList.length === 0}}">
+    <view class="empty-box">
+      <view class="empty-clip"></view>
+      <view class="empty-line line-a"></view>
+      <view class="empty-line line-b"></view>
+    </view>
+    <text class="empty-text">暂无历史记录</text>
+    <text class="empty-desc">去首页试试 AI 处理吧</text>
+  </view>
+
+  <view class="menu-section">
+    <view class="menu-item" bindtap="handleAbout">
+      <view class="menu-icon info-icon"></view>
+      <text class="menu-text">关于</text>
+      <view class="menu-arrow"></view>
+    </view>
+    <view class="menu-item" bindtap="handleFeedback">
+      <view class="menu-icon feedback-icon"></view>
+      <text class="menu-text">意见反馈</text>
+      <view class="menu-arrow"></view>
+    </view>
+  </view>
+</view>

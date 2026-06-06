@@ -1,0 +1,73 @@
+<!-- pages/result/result.wxml - 动物城档案出站口 -->
+<view class="result-page">
+  <view class="result-hero">
+    <view class="archive-building"></view>
+    <view class="sloth-clerk">
+      <view class="sloth-head"></view>
+      <view class="sloth-mask"></view>
+      <view class="sloth-body"></view>
+      <view class="sloth-arm"></view>
+    </view>
+    <view class="result-copy">
+      <text class="result-kicker">档案出站口</text>
+      <text class="result-headline">处理结果已生成</text>
+      <text class="result-sub">可复制、分享或返回巡逻台继续处理</text>
+    </view>
+  </view>
+
+  <view class="result-badge station-card">
+    <view class="badge-icon-wrap">
+      <text class="badge-icon">{{actionIcon}}</text>
+    </view>
+    <view>
+      <text class="badge-label">服务类型</text>
+      <text class="badge-text">{{actionLabel}}</text>
+    </view>
+  </view>
+
+  <view class="station-card input-card">
+    <view class="collapse-header" bindtap="toggleInput">
+      <view>
+        <text class="collapse-title">原始文本</text>
+        <text class="collapse-sub">点击展开或收起</text>
+      </view>
+      <view class="collapse-arrow {{showInput ? 'open' : ''}}"></view>
+    </view>
+    <view class="collapse-body {{showInput ? 'show' : ''}}">
+      <scroll-view scroll-y class="text-scroll input-scroll">
+        <text class="result-text">{{input}}</text>
+      </scroll-view>
+    </view>
+  </view>
+
+  <view class="result-section station-card">
+    <view class="result-header">
+      <view>
+        <text class="section-label">AI 处理结果</text>
+        <text class="section-sub">动物城档案署已完成整理</text>
+      </view>
+      <view class="copy-all-btn" bindtap="handleCopy">
+        <view class="copy-mini-icon"></view>
+        <text>复制</text>
+      </view>
+    </view>
+    <scroll-view scroll-y class="text-scroll output-scroll">
+      <text class="result-text output-text selectable">{{output}}</text>
+    </scroll-view>
+  </view>
+
+  <view class="action-buttons">
+    <button class="btn-action" bindtap="handleCopy">
+      <view class="action-icon copy-icon"></view>
+      <text>复制结果</text>
+    </button>
+    <button class="btn-action" bindtap="handleShare">
+      <view class="action-icon share-icon"></view>
+      <text>分享</text>
+    </button>
+    <button class="btn-action" bindtap="handleBackHome">
+      <view class="action-icon home-action-icon"></view>
+      <text>返回首页</text>
+    </button>
+  </view>
+</view>

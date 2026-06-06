@@ -1,0 +1,39 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/ocr/ocr",
+    "pages/process/process",
+    "pages/result/result",
+    "pages/profile/profile"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#55A8DF",
+    "navigationBarTitleText": "AI文档助手",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#EAF7FF"
+  },
+  "tabBar": {
+    "color": "#8F735C",
+    "selectedColor": "#F57A3D",
+    "backgroundColor": "#FFF8E7",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab-tiger.png",
+        "selectedIconPath": "images/tab-tiger-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/tab-elephant.png",
+        "selectedIconPath": "images/tab-elephant-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,91 @@
+/* pages/ocr/ocr.wxss - 动物城识别岗备用页 */
+page {
+  background:
+    linear-gradient(180deg, #d9f2ff 0%, #f4fbef 56%, #fff7df 100%);
+}
+
+.ocr-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx;
+}
+
+.ocr-card {
+  width: 100%;
+  max-width: 560rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18rpx;
+  padding: 58rpx 42rpx;
+  border: 4rpx solid rgba(242, 216, 157, 0.86);
+  border-radius: 34rpx;
+  background: rgba(255, 250, 240, 0.96);
+  box-shadow: var(--shadow-mid);
+}
+
+.scanner-gate {
+  position: relative;
+  width: 150rpx;
+  height: 132rpx;
+  border: 8rpx solid #55a8df;
+  border-radius: 24rpx;
+  background: #fffdf6;
+  overflow: hidden;
+}
+
+.gate-top {
+  position: absolute;
+  left: 24rpx;
+  right: 24rpx;
+  top: 18rpx;
+  height: 20rpx;
+  border-radius: 999rpx;
+  background: #ffd262;
+}
+
+.gate-light {
+  position: absolute;
+  right: 22rpx;
+  bottom: 22rpx;
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  background: #78bf5b;
+}
+
+.scan-line {
+  position: absolute;
+  left: 18rpx;
+  right: 18rpx;
+  top: 62rpx;
+  height: 8rpx;
+  border-radius: 999rpx;
+  background: #f57a3d;
+  box-shadow: 0 0 22rpx rgba(245, 122, 61, 0.5);
+  animation: scanMove 1.4s ease-in-out infinite;
+}
+
+.ocr-title {
+  color: #5a371f;
+  font-size: 34rpx;
+  font-weight: 1000;
+}
+
+.ocr-desc {
+  color: var(--city-muted);
+  font-size: 24rpx;
+  font-weight: 800;
+}
+
+@keyframes scanMove {
+  0%,
+  100% {
+    transform: translateY(-24rpx);
+  }
+  50% {
+    transform: translateY(28rpx);
+  }
+}

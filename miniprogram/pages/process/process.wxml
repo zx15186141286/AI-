@@ -1,0 +1,119 @@
+<!-- pages/process/process.wxml - 动物城处理中转站 -->
+<view class="process-page">
+  <view class="process-hero">
+    <view class="hero-road"></view>
+    <view class="mini-building build-a"></view>
+    <view class="mini-building build-b"></view>
+    <view class="process-copy">
+      <text class="hero-tag">文档处理中转站</text>
+      <text class="hero-title">选择服务，填写文本</text>
+      <text class="hero-desc">OCR、粘贴内容都会在这里交给 AI 服务分区处理</text>
+    </view>
+    <view class="fox-clerk">
+      <view class="fox-ear left"></view>
+      <view class="fox-ear right"></view>
+      <view class="fox-face"></view>
+      <view class="fox-shirt"></view>
+      <view class="fox-badge"></view>
+    </view>
+  </view>
+
+  <view class="preview-section" wx:if="{{imageFilePath}}">
+    <image class="preview-img" src="{{imageFilePath}}" mode="aspectFit" bindtap="previewImage"></image>
+  </view>
+
+  <view class="input-section station-card">
+    <view class="input-header">
+      <view>
+        <text class="input-label">输入文本</text>
+        <text class="input-sub">待处理文档内容</text>
+      </view>
+      <text class="char-count">{{inputText.length}}字</text>
+    </view>
+    <textarea
+      class="text-input"
+      placeholder="在此输入或粘贴文本..."
+      value="{{inputText}}"
+      bindinput="handleInput"
+      maxlength="5000"
+      auto-height
+    ></textarea>
+    <view class="input-actions">
+      <button class="btn-mini paste-mini" bindtap="handlePasteBtn">粘贴</button>
+      <button class="btn-mini clear-mini" bindtap="handleClear">清空</button>
+    </view>
+  </view>
+
+  <view class="section-title">
+    <view class="section-dot"></view>
+    <text>选择 AI 服务</text>
+  </view>
+  <view class="func-tabs">
+    <view
+      class="func-tab {{currentAction === item.key ? 'active' : ''}} func-{{item.key}}"
+      wx:for="{{functions}}"
+      wx:key="key"
+      bindtap="handleSelectAction"
+      data-action="{{item.key}}"
+    >
+      <view class="tab-icon-box">
+        <text class="tab-icon">{{item.icon}}</text>
+      </view>
+      <text class="tab-name">{{item.label}}</text>
+    </view>
+  </view>
+
+  <view class="qa-section station-card" wx:if="{{currentAction === 'qa'}}">
+    <view class="input-header">
+      <view>
+        <text class="input-label">你的问题</text>
+        <text class="input-sub">基于上方文本提问</text>
+      </view>
+    </view>
+    <textarea
+      class="text-input qa-input"
+      placeholder="输入你想问的问题..."
+      value="{{question}}"
+      bindinput="handleQuestionInput"
+      maxlength="500"
+    ></textarea>
+  </view>
+
+  <view class="lang-section station-card" wx:if="{{currentAction === 'translate'}}">
+    <view class="input-header">
+      <view>
+        <text class="input-label">目标语言</text>
+        <text class="input-sub">选择要翻译成的语言</text>
+      </view>
+    </view>
+    <view class="lang-grid">
+      <view
+        class="lang-chip {{targetLang === item.code ? 'active' : ''}}"
+        wx:for="{{langOptions}}"
+        wx:key="code"
+        bindtap="handleSelectLang"
+        data-lang="{{item.code}}"
+      >{{item.label}}</view>
+    </view>
+  </view>
+
+  <view class="desc-card station-card" wx:if="{{actionDesc}}">
+    <view class="desc-pin"></view>
+    <text class="desc-text">{{actionDesc}}</text>
+  </view>
+
+  <view class="btn-section">
+    <button
+      class="btn-primary btn-large"
+      bindtap="handleProcess"
+      disabled="{{!inputText || processing}}"
+    >
+      {{processing ? '处理中...' : '开始处理'}}
+    </button>
+  </view>
+</view>
+
+<view class="loading-mask" wx:if="{{processing}}">
+  <view class="loading-spinner"></view>
+  <text class="loading-text">AI 正在处理，请稍候...</text>
+</view>
